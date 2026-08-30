@@ -1,0 +1,25 @@
+{
+  "name": "orderpipe-rabbitmq",
+  "version": "1.0.0",
+  "description": "Idempotent, at-least-once-safe order fulfillment pipeline built on RabbitMQ and PostgreSQL",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "consumer": "node scripts/run-consumer.js",
+    "migrate": "node scripts/migrate.js",
+    "replay": "node scripts/replay-message.js",
+    "test": "jest --runInBand --forceExit"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.4",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "pg": "^8.12.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  }
+}
